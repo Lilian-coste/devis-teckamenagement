@@ -1,0 +1,111 @@
+/* Page « 3D face à la réalité » (brief du 22/11/2026). Même base que test-fraicheur (base.css, jetons du site).
+   Le comparateur reprend la section 08 de l'accueil (cadre sombre de 4 px, coins 28/24 px, trait et poignée en pilule),
+   préfixé v3- ; ici il passe d'un visuel 3D (à gauche) à la photo de la réalité (à droite). */
+
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Montserrat,Helvetica,Arial,sans-serif}
+
+.v3-entete{padding:30px var(--ht-marge) 0;text-align:center}
+.v3-entete a{display:inline-block;line-height:0;width:140px}
+.v3-entete img{width:100%;height:auto}
+
+.home-teck .v3-liste,.home-teck .v3-projet{padding-block:40px 56px}
+.home-teck .v3-liste[hidden],.home-teck .v3-projet[hidden]{display:none}
+.home-teck .v3-titre{text-align:center;max-width:22em;margin-inline:auto}
+
+/* Les trois cartes : la photo du projet en fond, voilée de blanc pour que le texte ressorte */
+.home-teck .v3-cartes{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:36px}
+.home-teck .v3-carte{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:var(--ht-rayon);overflow:hidden;isolation:isolate;
+  background:#fff;box-shadow:inset 0 0 0 1px var(--ht-filet);text-align:left;-webkit-tap-highlight-color:transparent;transition:box-shadow .25s ease}
+.home-teck .v3-carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;z-index:-1;transition:opacity .25s ease,transform .5s ease}
+.home-teck .v3-carte-texte{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:24px 26px;background:linear-gradient(to top,rgba(255,255,255,.92) 0,rgba(255,255,255,.7) 34%,rgba(255,255,255,0) 62%)}
+.home-teck .v3-carte-nom{font-size:21px;line-height:1.25;font-weight:600;letter-spacing:-.01em;color:var(--ht-texte);text-wrap:balance}
+.home-teck .v3-carte-lien{font-size:14px;line-height:1.3;font-weight:500;color:var(--ht-bleu)}
+.home-teck .v3-carte-lien::after{content:" →"}
+@media (hover:hover) and (pointer:fine){
+  .home-teck .v3-carte:hover{box-shadow:inset 0 0 0 2px var(--ht-bleu)}
+  .home-teck .v3-carte:hover img{opacity:.85;transform:scale(1.03)}
+}
+
+/* Un projet ouvert */
+.home-teck .v3-projet-titre{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.01em;text-align:center;text-wrap:balance;max-width:24em;margin-inline:auto}
+
+/* Le choix du plan de vue : des vignettes (la photo de la réalité de chaque plan) */
+.home-teck .v3-choix{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+.home-teck .v3-vignette{position:relative;width:72px;height:54px;border-radius:12px;overflow:hidden;opacity:.5;
+  transition:opacity .2s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
+.home-teck .v3-vignette img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.home-teck .v3-vignette[aria-selected="true"]{opacity:1;box-shadow:0 0 0 2px var(--ht-blanc),0 0 0 4px var(--ht-bleu)}
+@media (hover:hover) and (pointer:fine){
+  .home-teck .v3-vignette:hover{opacity:.85}
+  .home-teck .v3-vignette[aria-selected="true"]:hover{opacity:1}
+}
+
+/* Le cadre sombre et le comparateur */
+.home-teck .v3-cadre{--v3-bord:4px;position:relative;width:calc(100% + 24px);margin:20px -12px 0;
+  border:var(--v3-bord) solid var(--ht-texte);border-radius:var(--ht-rayon);background:var(--ht-texte);overflow:hidden;isolation:isolate}
+.home-teck .v3-cadre[hidden]{display:none}
+.home-teck .v3-comparateur{--v3-trait:4px;position:relative;width:100%;aspect-ratio:16/10;border-radius:calc(var(--ht-rayon) - var(--v3-bord));
+  background:var(--ht-texte);overflow:hidden;isolation:isolate;touch-action:pan-y;cursor:ew-resize;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.home-teck .v3-cote{position:absolute;inset:0;display:block}
+.home-teck .v3-cote img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.home-teck .v3-cote--3d{inset:-1px;clip-path:inset(0 calc(100% - var(--v3-position,50%)) 0 0);background:var(--ht-fond)}
+.home-teck .v3-curseur{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.home-teck .v3-ligne{position:absolute;top:0;bottom:0;left:var(--v3-position,50%);width:var(--v3-trait);margin-left:calc(var(--v3-trait) / -2);background:var(--ht-texte);pointer-events:none;z-index:2}
+.home-teck .v3-poignee{position:absolute;top:50%;left:50%;width:30px;height:56px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:4px;
+  border-radius:980px;background:var(--ht-texte);box-shadow:inset 0 0 0 2px var(--ht-bleu),0 6px 20px rgba(0,0,0,.16)}
+.home-teck .v3-poignee i{display:block;width:1.5px;height:14px;border-radius:1px;background:var(--ht-blanc)}
+.home-teck .v3-curseur:focus-visible ~ .v3-ligne .v3-poignee{outline:2px solid var(--ht-bleu);outline-offset:3px}
+
+/* Les deux étiquettes, dans les coins du haut : « 3D » à gauche, « Réalité » à droite */
+.home-teck .v3-etiquette{position:absolute;top:12px;z-index:3;padding:6px 12px;border-radius:980px;pointer-events:none;
+  font-size:12px;line-height:1;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ht-blanc);background:rgba(29,29,31,.62);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.home-teck .v3-etiquette--3d{left:12px}
+.home-teck .v3-etiquette--reel{right:12px}
+
+/* L'avis du client du projet */
+.home-teck .v3-avis{max-width:720px;margin:24px auto 0}
+
+/* Le bouton retour : fixe par-dessus la page, noir, au centre en bas (ordinateur et téléphone) */
+.home-teck .v3-retour{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;
+  display:inline-flex;align-items:center;gap:8px;padding:14px 22px 14px 16px;border-radius:980px;background:var(--ht-texte);color:var(--ht-blanc);
+  font-size:15px;line-height:1;font-weight:600;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent}
+.home-teck .v3-retour[hidden]{display:none}
+@media (hover:hover) and (pointer:fine){.home-teck .v3-retour:hover{background:var(--ht-bleu)}}
+
+/* Le pied : « Où voir nos pergolas » (14-footer du site) puis la politique de confidentialité */
+.home-teck .v3-pied{background:var(--ht-fond);padding:48px 0 96px;font-size:14.5px;line-height:1.55;color:var(--ht-gris-fonce)}
+.home-teck .ht-14-h3{font-size:13px;line-height:1.4;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ht-texte);margin-bottom:14px}
+.home-teck .ht-14-lieux{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.home-teck .ht-14-lieu{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;
+  background:var(--ht-blanc);box-shadow:inset 0 0 0 1px rgba(29,29,31,.12)}
+.home-teck .ht-14-lieu b{display:block;color:var(--ht-texte);font-weight:600}
+.home-teck .ht-14-lieu b+span{display:block;font-size:13.5px}
+.home-teck .ht-14-iti{flex:none;font-size:13px;font-weight:500;color:var(--ht-bleu);white-space:nowrap}
+.home-teck .v3-mentions{margin-top:36px;padding-top:20px;border-top:1px solid rgba(29,29,31,.12);font-size:13px;color:var(--ht-gris)}
+.home-teck .v3-mentions a{color:var(--ht-gris);text-decoration:underline;text-underline-offset:2px}
+
+@media (min-width:768px){
+  .v3-entete a{width:168px}
+  .home-teck .v3-liste,.home-teck .v3-projet{padding-block:56px 72px}
+  .home-teck .v3-cartes{gap:24px;margin:48px auto 0;max-width:1000px}   /* une carte par ligne, en paysage, comme au téléphone */
+  .home-teck .v3-carte-texte{padding:32px 36px}
+  .home-teck .v3-carte-nom{font-size:26px}
+  .home-teck .v3-carte-lien{font-size:15px}
+  .home-teck .v3-projet-titre{font-size:26px}
+  .home-teck .v3-choix{gap:16px;margin-top:32px}
+  .home-teck .v3-vignette{width:96px;height:72px}
+  .home-teck .v3-cadre{--v3-largeur:min(1180px,calc(100vw - 2 * var(--ht-marge)));width:var(--v3-largeur);margin-inline:calc((100% - var(--v3-largeur)) / 2);margin-top:24px}
+  .home-teck .v3-poignee{width:32px;height:60px}
+  .home-teck .v3-etiquette{top:18px;font-size:13px;padding:8px 14px}
+  .home-teck .v3-etiquette--3d{left:18px}
+  .home-teck .v3-etiquette--reel{right:18px}
+  .home-teck .v3-avis{margin-top:32px}
+  .home-teck .v3-pied{padding:72px 0 104px}
+  .home-teck .ht-14-ou-voir{display:grid;grid-template-columns:1.3fr 3fr;gap:40px;align-items:start}
+  .home-teck .ht-14-ou-voir .ht-14-h3{margin:16px 0 0}
+  .home-teck .ht-14-lieux{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1200px){.v3-entete a{width:200px}}

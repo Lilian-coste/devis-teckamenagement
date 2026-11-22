@@ -54,10 +54,6 @@
       "destination": "/guide-budget/comprendre-le-budget-d-une-pergola-sur-mesure.pdf"
     },
     {
-      "source": "/visuels-3d/",
-      "destination": "/visuels-3d/visuels-3d-teck-amenagement.zip"
-    },
-    {
       "source": "/brochure/",
       "destination": "/brochure/brochure-teck-amenagement-collection-2026-2027.pdf"
     },
@@ -97,7 +93,7 @@
       ]
     },
     {
-      "source": "/visuels-3d/(.*)",
+      "source": "/visuels-3d/(.*)\\.zip",
       "headers": [
         {
           "key": "Content-Disposition",
