@@ -1,0 +1,80 @@
+/* Section 03 : les trois avis écrits. Depuis le 12/11/2026, la carte est celle du site de devis, commune aux sections 03 et 12 et à
+   la page de tous les avis (Lilian : « Oui, il faudrait le même type de carte de partout ») : elle est définie une seule fois, dans
+   base.css (bloc « La carte d'avis », classes ht-avis-*), et son balisage vient de production/scripts/accueil_avis_cartes.py
+   (section écrite par accueil-generer-section-03-avis.py). Ce fichier ne garde que le rail, les points et le rangement.
+   Plus bas, l'ancienne carte (.ht-03-carte et ses éléments) reste pour les pages gelées qui la montrent encore (variantes/titres-v1
+   à v5, apercu-02.html) ; la section ne s'en sert plus.
+   Avant le 12/11 : au modèle des cartes d'avis du quiz
+   (app-quiz/components/cover/cover.css, .review-card : 28 px de coin, liseré #D2D2D7, padding 26 × 24, ombre double
+   à étalement négatif, étoiles bleues 13 px, texte 13,5 px #424245, pastille d'initiales 42 px).
+   Deux écarts voulus avec le quiz : ni italique ni guillemets (règle du 12/09 pour les cartes d'avis), et le passage
+   clé porte le voile bleu commun, .ht-surligne de base.css. La mention « 4,9 /5 · +140 avis » du quiz n'est pas
+   reprise : elle n'est pas dans le Doc (voir le rapport de l'agent). */
+
+/* La section suit la vidéo de la 02 sans nouvelle respiration en haut */
+.home-teck .ht-03{padding-top:0;padding-bottom:24px}
+
+/* Le rail du téléphone : un seul avis visible à la fois, défilement horizontal natif, calé sur la marge.
+   L'écart entre deux cartes vaut la marge plus 12 px : la carte suivante commence au-delà du bord de l'écran, et
+   son ombre (qui déborde de 10 px sur les côtés) ne se voit pas non plus. */
+.home-teck .ht-03-rail{display:flex;gap:calc(var(--ht-marge) + 12px);overflow-x:auto;scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  margin-inline:calc(-1 * var(--ht-marge));padding:4px var(--ht-marge) 24px;scroll-padding-inline:var(--ht-marge)}
+.home-teck .ht-03-rail::-webkit-scrollbar{display:none}
+.home-teck .ht-03-item{flex:0 0 100%;display:flex;scroll-snap-align:start}
+/* Les copies des avis posées par 03-avis.js à la suite du rail : après le dernier avis, le passage automatique continue vers
+   le premier sans revenir en arrière (comme les cartes de la section 05). Elles ne servent qu'au téléphone. */
+@media (min-width:768px){
+  .home-teck .ht-03-item.ht-03-clone{display:none}
+}
+
+/* La carte du site de devis remplit la place de son avis dans le rail (même hauteur pour les trois au téléphone) */
+.home-teck .ht-03-item>.ht-avis-carte{flex:1}
+
+/* L'ANCIENNE carte (valeurs de .review-card du quiz), gardée pour les pages gelées : voir l'en-tête */
+.home-teck .ht-03-carte{flex:1;display:flex;flex-direction:column;background:var(--ht-blanc);
+  border:1px solid var(--ht-filet);border-radius:var(--ht-rayon);padding:26px 24px;
+  box-shadow:0 1px 2px rgba(16,26,36,.05),0 10px 24px -14px rgba(16,26,36,.22);
+  transition:transform .4s,box-shadow .4s,border-color .4s}
+.home-teck .ht-03-etoiles{color:var(--ht-bleu);font-size:13px;line-height:1;letter-spacing:1px;margin-bottom:12px}
+.home-teck .ht-03-texte{margin:0}
+.home-teck .ht-03-texte p{color:#424245;font-size:13.5px;line-height:1.55;font-weight:300;font-style:normal;text-wrap:pretty}
+.home-teck .ht-03-auteur{display:flex;align-items:center;gap:10px;margin-top:18px;text-align:left}
+.home-teck .ht-03-initiales{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ht-fond);border:1px solid var(--ht-filet);color:var(--ht-bleu);font-size:11px;font-weight:600;letter-spacing:.02em}
+.home-teck .ht-03-nom{display:block;font-size:13px;line-height:1.35;font-weight:600;color:var(--ht-texte)}
+.home-teck .ht-03-source{display:block;font-size:11px;line-height:1.35;color:var(--ht-gris)}
+
+/* Les points du téléphone, devenus des boutons (Lilian, 10/11, vers 19h). Chaque bouton fait 24 × 24 px, la plus petite cible
+   qu'on puisse viser au doigt (WCAG 2.2, critère 2.5.8) ; le rond de 7 px est dessiné au milieu. Les ronds sont donc espacés de
+   24 px au lieu de 15. Les marges négatives laissent les ronds à la même hauteur qu'avant, et la suite de la page ne bouge pas. */
+.home-teck .ht-03-points{display:flex;justify-content:center;margin:-6.5px 0 -8.5px}
+.home-teck .ht-03-point{position:relative;width:24px;height:24px;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.home-teck .ht-03-point::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;
+  border-radius:50%;background:var(--ht-filet);transition:background-color .3s ease}
+.home-teck .ht-03-point.est-actif::before{background:var(--ht-gris-fonce)}
+
+/* Survol, seulement avec une vraie souris (comme le quiz) */
+@media (hover:hover) and (pointer:fine){
+  .home-teck .ht-03-carte:hover{transform:translateY(-6px);border-color:var(--ht-bleu);box-shadow:0 18px 38px rgba(0,0,0,.08)}
+}
+
+/* Tablette : deux avis par écran, toujours au défilement */
+@media (min-width:768px){
+  .home-teck .ht-03{padding-bottom:32px}
+  .home-teck .ht-03-item{flex-basis:calc((100% - var(--ht-marge)) / 2)}
+}
+
+/* Ordinateur : trois cartes fixes côte à côte, M. Bliss à gauche, Valérie au milieu, Didier à droite (Lilian, 20/10).
+   Le HTML suit l'ordre du téléphone (M. Bliss, Didier, Valérie : retour du 10/11) ; l'ordinateur pose les trois places ici,
+   quel que soit l'ordre du HTML. */
+@media (min-width:1024px){
+  .home-teck .ht-03{padding-bottom:40px}
+  .home-teck .ht-03-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;overflow:visible;
+    margin-inline:0;padding:8px 0 16px;scroll-snap-type:none}
+  .home-teck .ht-03-item{flex:none}
+  .home-teck .ht-03-item--bliss{order:1}
+  .home-teck .ht-03-item--valerie{order:2}
+  .home-teck .ht-03-item--didier{order:3}
+  .home-teck .ht-03-points{display:none}
+}

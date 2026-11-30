@@ -1,0 +1,171 @@
+/* Base commune de la page d'accueil Teck Aménagement (refonte, étape 6 de /site-internet, 09/11/2026).
+   Toutes les règles sont préfixées par .home-teck, comme le demande Séverine (la webmaster, message du 02/11) :
+   rien de global, aucune classe Divi écrasée, et la police héritée du thème (font-family: inherit).
+   Les sections ajoutent leurs règles dans sections/NN-*.css, jamais ici : ce fichier ne porte que ce qui sert partout.
+   Valeurs : charte (QG/1-projets/teck-amenagement/identite/charte.md), boutons du groupe C validés par Franck le 19/10
+   (planches/boutons.html, V9 à V12), carte grise V2 et cartes photo à texte en bas (planches/cartes.html), et la carte d'avis
+   du site de devis (12/11/2026), commune aux sections 03 et 12 et à la page de tous les avis. */
+
+.home-teck{
+  --ht-texte:#1D1D1F;
+  --ht-gris:#86868B;
+  --ht-gris-fonce:#6E6E73;
+  --ht-fond:#F5F5F7;
+  --ht-filet:#D2D2D7;
+  --ht-blanc:#FFFFFF;
+  --ht-noir:#000000;
+  --ht-bleu:#0653A8;
+  --ht-navy:#0A1F44;
+  --ht-bleu-clair:#7AADDE;
+  --ht-marge:24px;          /* rien n'est collé au bord de l'écran (règle 33) */
+  --ht-largeur:1180px;      /* largeur du contenu sur ordinateur */
+  --ht-section:72px;        /* respiration verticale d'une section */
+  --ht-rayon:28px;          /* coin des cartes, relevé sur la carte d'Apple */
+  font-family:inherit;
+  color:var(--ht-texte);
+  background:var(--ht-blanc);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:clip;
+}
+.home-teck *,.home-teck *::before,.home-teck *::after{box-sizing:border-box}
+.home-teck :where(h1,h2,h3,h4,p,ul,ol,figure,blockquote){margin:0;padding:0}
+.home-teck :where(ul,ol){list-style:none}
+.home-teck :where(img,video,svg,canvas){display:block;max-width:100%}
+.home-teck :where(a){color:inherit;text-decoration:none}
+.home-teck :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+/* Conteneur et rythme */
+.home-teck .ht-conteneur{width:100%;max-width:calc(var(--ht-largeur) + 2*var(--ht-marge));margin-inline:auto;padding-inline:var(--ht-marge)}
+.home-teck .ht-section{padding-block:var(--ht-section)}
+.home-teck .ht-section--grise{background:var(--ht-fond)}
+
+/* Titres : Montserrat Light, en capitales, interlettrage légèrement ouvert (charte) ; fins (règle 23) */
+.home-teck .ht-h1,
+.home-teck .ht-titre{font-weight:300;text-transform:uppercase;letter-spacing:.045em;text-wrap:balance}
+.home-teck .ht-h1{font-size:32px;line-height:1.12}
+.home-teck .ht-titre{font-size:26px;line-height:1.18}
+.home-teck .ht-sous-titre{font-size:17px;line-height:1.47;font-weight:400;letter-spacing:-.005em;color:var(--ht-texte);text-wrap:pretty}
+.home-teck .ht-texte{font-size:17px;line-height:1.47;font-weight:400;letter-spacing:-.005em}
+.home-teck .ht-petit{font-size:13px;line-height:1.45;color:var(--ht-gris)}
+.home-teck .ht-intertitre{font-size:19px;line-height:1.3;font-weight:500;letter-spacing:-.01em}
+
+/* Boutons, groupe C validé par Franck le 19/10. Règle du 19/10 : sur une vidéo, blanc ; sur un fond blanc, bleu. */
+.home-teck .ht-bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:980px;padding:12px 22px;
+  font-size:16px;line-height:1.2;font-weight:400;letter-spacing:-.005em;white-space:nowrap;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+.home-teck .ht-bouton--bleu{background:var(--ht-bleu);color:var(--ht-blanc)}               /* V9 */
+.home-teck .ht-bouton--bleu:hover{background:#05468F}
+.home-teck .ht-bouton--noir{background:var(--ht-texte);color:var(--ht-blanc)}               /* V10 */
+.home-teck .ht-bouton--noir:hover{background:#000}
+.home-teck .ht-bouton--contour{background:transparent;color:var(--ht-texte);box-shadow:inset 0 0 0 1px var(--ht-texte)} /* V11 */
+.home-teck .ht-bouton--blanc{background:var(--ht-blanc);color:var(--ht-texte);box-shadow:0 6px 20px rgba(0,0,0,.16)}   /* V11 tout en blanc avec une ombre, test du 19/10 */
+.home-teck .ht-bouton--blanc:hover{box-shadow:0 8px 26px rgba(0,0,0,.22)}
+.home-teck .ht-lien{display:inline-flex;align-items:center;gap:8px;color:var(--ht-bleu);font-size:17px;line-height:1.3}  /* V12, comme Apple */
+.home-teck .ht-lien .ht-cercle{width:18px;height:18px;border-radius:50%;border:1.3px solid currentColor;display:grid;place-items:center;flex:none}
+.home-teck .ht-lien .ht-cercle svg{width:9px;height:9px}
+.home-teck .ht-lien:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Cartes : coin de 28 px relevé sur Apple ; la grise (V2) et la carte photo à texte en bas (groupe C) */
+.home-teck .ht-carte{position:relative;overflow:hidden;border-radius:var(--ht-rayon);isolation:isolate}
+.home-teck .ht-carte--grise{background:var(--ht-fond)}
+.home-teck .ht-carte--photo{color:var(--ht-blanc);background:#111}
+.home-teck .ht-carte--photo>img,.home-teck .ht-carte--photo>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.home-teck .ht-carte--photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.30) 65%,rgba(0,0,0,.70) 100%)}
+
+/* Passage clé d'un avis : un voile bleu, ni guillemets ni italique (règle du 12/09).
+   Valeurs du quiz (app-quiz, ReviewText.tsx), relevées le 09/11 par l'agent des sections 02 à 04. */
+.home-teck .ht-surligne{background:rgba(6,83,168,.09);color:var(--ht-navy);border-radius:4px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* =====================================================================================================================
+   La carte d'avis du site de devis (classes ht-avis-*), choisie par Lilian le 12/11/2026 : « même la V1 le design, il faudrait
+   que ce soit aussi celui-là qui soit mis en avant sur la page d'accueil du site », puis « il faudrait le même type de carte de
+   partout ». Partagée par les sections 03 et 12 et par la page de tous les avis (avis-clients.html), donc posée ici, une seule
+   fois ; son balisage vient d'un seul endroit, production/scripts/accueil_avis_cartes.py.
+   Valeurs relevées dans ~/projet-code/clients/teck/devis/avis/index.html (lignes 141 à 274) : carte blanche, liseré #E5E7EB,
+   coin de 48 px, marge 38 × 34 px (bas 32), ombre 0 4px 15px rgba(0,0,0,.03) ; au survol d'une souris, montée de 8 px, liseré
+   bleu Teck, ombre 0 20px 40px rgba(0,0,0,.06) ; étoiles bleues 13 px ; texte 15 px Light #424245, interligne 1,7, retours à la
+   ligne gardés ; replié à sept lignes au-delà de 420 caractères (« Voir plus », 12,5 px SemiBold bleu) ; pied sous un filet
+   #EDEDF0 : pastille 42 px (#F5F5F7 cerclée #D2D2D7, initiales bleues), nom 13 px SemiBold, « Voir l'avis sur Google » 11 px
+   noir souligné, et à droite la note de la fiche Google (12,5 px SemiBold, étoile #FBBF24, nombre 11 px gris). La grande carte :
+   la photo du chantier en 16:10, puis la phrase de l'avis en grand, centrée (25 px, 31 px dès 1060 px, Medium). Écarts : la
+   police (Montserrat), le survol réservé à une vraie souris, les initiales en 600 (Montserrat n'est chargée qu'en 300 à 600).
+   Le pied descend au bas de la carte (margin-top:auto) : quand le script de la section 12 égalise les colonnes, le blanc ajouté
+   se place au-dessus du filet, et non sous le nom. L'étoile jaune de la note reste (Lilian, 12/11/2026 : « pour l'étoile on
+   laisse en jaune »).
+   Les anciennes cartes des sections 03 et 12 restent dans sections/03-avis.css et 12-temoignages.css : elles servent encore
+   aux pages gelées (titres-v*, 12-temoignages-v2, 12-temoignages-test*, 12-temoignages-cartes-design, apercu-02). */
+.home-teck .ht-avis-carte{min-width:0;background:#fff;border:1px solid #E5E7EB;border-radius:48px;padding:38px 34px 32px;
+  display:flex;flex-direction:column;box-shadow:0 4px 15px rgba(0,0,0,.03);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover) and (pointer:fine){
+  .home-teck .ht-avis-carte:hover{transform:translateY(-8px);border-color:var(--ht-bleu);box-shadow:0 20px 40px rgba(0,0,0,.06)}
+}
+.home-teck .ht-avis-etoiles{margin:0 0 12px;color:var(--ht-bleu);font-size:13px;line-height:1.2;letter-spacing:1px}
+.home-teck .ht-avis-etoile-vide{color:var(--ht-filet)}
+.home-teck .ht-avis-texte{margin:0 0 18px;color:#424245;font-size:15px;line-height:1.7;font-weight:300;font-style:normal;white-space:pre-line;text-wrap:pretty}
+.home-teck .ht-avis-texte.est-replie{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.home-teck .ht-avis-texte:has(+ .ht-avis-voir-plus){margin-bottom:0}
+.home-teck .ht-avis-voir-plus{align-self:flex-start;margin:10px 0 18px;padding:0;font-size:12.5px;line-height:1.3;font-weight:600;color:var(--ht-bleu)}
+.home-teck .ht-avis-voir-plus:hover{text-decoration:underline}
+.home-teck .ht-avis-voir-plus[hidden]{display:none}
+
+.home-teck .ht-avis-vedette,.home-teck .ht-avis-video{padding:0;overflow:hidden}
+.home-teck .ht-avis-visuel{display:block;aspect-ratio:16/10;overflow:hidden;margin:0}
+.home-teck .ht-avis-visuel img{display:block;width:100%;height:100%;object-fit:cover}
+.home-teck .ht-avis-dedans{flex:1 1 auto;display:flex;flex-direction:column;padding:34px 40px 32px}
+.home-teck .ht-avis-vedette .ht-avis-etoiles{text-align:center;margin-bottom:16px}
+.home-teck .ht-avis-phrase{margin:0 0 20px;font-size:25px;line-height:1.25;font-weight:500;letter-spacing:-.01em;color:var(--ht-texte);text-align:center;text-wrap:balance}
+@media (max-width:600px){
+  .home-teck .ht-avis-dedans{padding:28px 26px 26px}
+}
+@media (min-width:1060px){
+  .home-teck .ht-avis-phrase{font-size:31px}
+}
+/* L'avis vidéo : la vidéo de la section 09 (son balisage et son CSS) sur toute la largeur de la carte */
+.home-teck .ht-avis-video .ht-09-video{border-radius:0}
+/* Une note laissée sans texte (page de tous les avis) : les étoiles, le nom et le lien, centrés en hauteur */
+.home-teck .ht-avis-compacte{justify-content:center;padding:30px 34px 28px}
+.home-teck .ht-avis-compacte .ht-avis-pied{margin-top:0;padding-top:0;border-top:0}
+
+.home-teck .ht-avis-pied{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid #EDEDF0}
+.home-teck .ht-avis-qui{display:flex;align-items:center;gap:10px;min-width:0}
+.home-teck .ht-avis-ava{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ht-fond);
+  border:1px solid var(--ht-filet);color:var(--ht-bleu);font-size:11px;line-height:1;font-weight:600}
+.home-teck .ht-avis-qui-texte{min-width:0}
+.home-teck .ht-avis-nom{display:block;font-size:13px;line-height:1.35;font-weight:600;color:var(--ht-texte);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-teck .ht-avis-lien{display:inline-block;margin-top:2px;font-size:11px;line-height:1.35;color:#000;text-decoration:underline;text-underline-offset:2px}
+.home-teck .ht-avis-lien:hover{color:var(--ht-bleu)}
+.home-teck .ht-avis-source{display:block;margin-top:2px;font-size:11px;line-height:1.35;color:var(--ht-gris)}
+.home-teck .ht-avis-mention{flex:none;margin:0;text-align:right;font-size:12.5px;line-height:1.35;font-weight:600;color:var(--ht-texte)}
+.home-teck .ht-avis-mention-etoile{color:#FBBF24}
+.home-teck .ht-avis-mention-nombre{display:block;font-weight:400;color:var(--ht-gris);font-size:11px}
+@media (prefers-reduced-motion:reduce){
+  .home-teck .ht-avis-carte{transition:none}
+}
+
+/* Accessibilité ; l'attribut hidden l'emporte toujours (sinon .ht-bouton{display:inline-flex} le défait) */
+.home-teck [hidden]{display:none!important}
+.home-teck .ht-masque{position:absolute!important;top:0;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.home-teck :focus-visible{outline:2px solid var(--ht-bleu);outline-offset:3px}
+
+/* Ordinateur : l'ordinateur se déduit du téléphone (règle 31) */
+@media (min-width:768px){
+  .home-teck{--ht-marge:40px;--ht-section:104px}
+  .home-teck .ht-h1{font-size:48px}
+  .home-teck .ht-titre{font-size:38px;line-height:1.14}
+  .home-teck .ht-sous-titre{font-size:19px}
+  .home-teck .ht-bouton{padding:14px 28px;font-size:17px}
+}
+@media (min-width:1200px){
+  .home-teck{--ht-marge:56px;--ht-section:128px}
+  .home-teck .ht-h1{font-size:60px;line-height:1.08}
+  .home-teck .ht-titre{font-size:46px;line-height:1.1}
+  .home-teck .ht-sous-titre{font-size:21px;line-height:1.42}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .home-teck *,.home-teck *::before,.home-teck *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ?fige : capturer.mjs ajoute ce paramètre pour des captures nettes ; la page arrête alors ses animations */
+.fige .home-teck *,.fige .home-teck *::before,.fige .home-teck *::after{animation-play-state:paused!important;transition:none!important}

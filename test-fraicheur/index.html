@@ -1,136 +1,119 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Teck Aménagement — Le test au thermomètre</title>
-
-    <!-- ⚠️ PAS DE PIXEL META SUR CETTE PAGE, ET C'EST VOLONTAIRE.
-         Cette page est la destination du lien de la séquence mail Brevo. Même règle
-         que /rdv-mail/ et /resultat-budget-valide/reserver/ : aucun événement ne doit partir
-         d'ici, sinon le trafic email viendrait polluer le signal qui pilote les
-         campagnes payantes de Franck. Ne jamais ajouter le pixel ici. -->
-
-    <!-- Inter : la police de tout le sous-domaine (page d'accueil pergola,
-         page de résultat, page de réservation). Même appel, mêmes graisses. -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        * { box-sizing: border-box; }
-
-        /* Repris de la page de résultat : sur iOS, les pages du domaine laissaient le
-           document défiler latéralement. On ferme la porte ici aussi, par principe. */
-        html, body { overflow-x: hidden; max-width: 100%; }
-
-        body {
-            margin: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            color: #1D1D1F;
-            background-color: #f8f8f8;
-        }
-
-        /* Dégradé du hero de la page de résultat et de la section « Pourquoi choisir
-           Teck Aménagement », à la valeur près. Une seule teinte pour toute la page. */
-        .page {
-            min-height: 100svh;
-            background: linear-gradient(180deg, #EFF4FA 0%, #FFFFFF 88%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: clamp(30px, 5svh, 58px) 22px clamp(30px, 4svh, 52px);
-        }
-
-        /* Logo à la taille de la page de réservation (360px, 82% sur petit écran). */
-        .logo {
-            width: 360px;
-            max-width: 82%;
-            height: auto;
-            display: block;
-            margin: 0 auto clamp(24px, 4svh, 40px);
-        }
-
-        /* Typo de `.adv-ttl`, le titre de section de la page d'accueil pergola. */
-        h1 {
-            font-size: 28px;
-            font-weight: 500;
-            letter-spacing: -.02em;
-            line-height: 1.2;
-            color: #1D1D1F;
-            margin: 0 0 10px;
-            max-width: 20ch;
-        }
-        @media (min-width: 768px) { h1 { font-size: 38px; max-width: none; } }
-
-        /* Typo de `.adv-sub`, le sous-titre qui accompagne `.adv-ttl`. */
-        .sous-titre {
-            font-size: 14px;
-            line-height: 1.55;
-            color: #86868B;
-            margin: 0 auto;
-            max-width: 46ch;
-        }
-
-        /* Cadre de la vidéo repris de `.proof-section video` sur la page d'accueil :
-           même rayon, même ombre. Seule différence assumée : la hauteur est bornée par
-           la fenêtre, parce qu'ici la vidéo est seule à l'écran et doit tenir dedans
-           sans qu'on ait à faire défiler. `width`/`height` en auto avec les deux bornes
-           laisse le navigateur conserver le format 540 × 960 du fichier. */
-        video {
-            width: auto;
-            height: auto;
-            max-width: min(100%, 340px);
-            max-height: min(66svh, 620px);
-            aspect-ratio: 540 / 960;
-            display: block;
-            margin: clamp(24px, 4svh, 34px) auto 0;
-            border-radius: 18px;
-            box-shadow: 0 18px 38px rgba(0, 0, 0, .12);
-            background: #EFF4FA;
-        }
-
-        .mentions {
-            font-size: 12.5px;
-            color: #86868B;
-            margin: clamp(24px, 4svh, 36px) 0 0;
-        }
-        .mentions a { color: #86868B; font-style: italic; text-decoration: none; }
-        .separateur { color: #C7C7CC; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Teck Aménagement — Le test au thermomètre</title>
+<!-- PAS DE PIXEL META SUR CETTE PAGE, ET C'EST VOLONTAIRE : c'est la destination du lien de la séquence mail Brevo, aucun événement ne doit partir d'ici. Ne jamais ajouter le pixel. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap">
+<style>
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Montserrat,Helvetica,Arial,sans-serif}
+.tf-entete{padding:30px var(--ht-marge) 0;text-align:center}
+.tf-entete a{display:inline-block;line-height:0;width:140px}
+.tf-entete img{width:100%;height:auto}
+.home-teck .ht-02{padding-top:36px}
+.tf-mentions{margin:0;padding:8px var(--ht-marge) 40px;text-align:center;font-size:12.5px;line-height:1.5;color:var(--ht-gris)}
+.tf-mentions a{color:var(--ht-gris);font-style:italic}
+@media (min-width:768px){.tf-entete a{width:168px}}
+@media (min-width:1200px){.tf-entete a{width:200px}}
+</style>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/02-thermometres.css">
+<link rel="stylesheet" href="assets/css/03-avis.css">
+<link rel="stylesheet" href="assets/css/04-presse.css">
 </head>
 <body>
+<div class="home-teck">
 
-<main class="page">
+<header class="tf-entete">
+  <a href="https://teckamenagement.fr"><img src="assets/img/logo-teck-noir.webp" alt="Teck Aménagement : pergola, terrasse, mobilier en bois exotique" width="796" height="98"></a>
+</header>
 
-    <img class="logo"
-         src="../561d79a-47b15060-85cc2f7b/images/logo-teck.png"
-         alt="Teck Aménagement — Pergola, terrasse, mobilier en bois exotique">
+<main>
+<section id="ht-02-thermometres" class="ht-section ht-02" aria-labelledby="ht-02-titre">
+  <div class="ht-conteneur">
 
-    <!-- Titre repris mot pour mot de la section « preuve » de la page d'accueil
-         pergola. Les deux chiffres sont ceux du test filmé, et eux seuls. -->
-    <h1>42°C en plein soleil contre 32°C sous la pergola</h1>
+    <h1 id="ht-02-titre" class="ht-titre ht-02-titre">&ldquo;42°C en plein soleil contre 32°C sous notre pergola&rdquo;</h1>
 
-    <p class="sous-titre">Cet été, nous avons fait un test au thermomètre sur la terrasse et sous la pergola, au même moment.</p>
+    <figure class="ht-02-figure">
+      <video class="ht-02-video" width="540" height="960" muted loop playsinline preload="none"
+             poster="assets/img/thermometres-poster.webp" aria-describedby="ht-02-legende">
+        <source src="../pergola/page-accueil/assets/videos/test-thermometre.mp4" type="video/mp4">
+      </video>
 
-    <!-- Le fichier reste celui de la page d'accueil, il n'est ni copié ni réencodé.
-         Le montage est muet : la lecture automatique se fait donc sans son, et les
-         contrôles laissent la personne mettre en pause ou revoir le passage. -->
-    <video src="../pergola/page-accueil/assets/videos/test-thermometre.mp4"
-           controls
-           autoplay
-           muted
-           loop
-           playsinline
-           aria-label="Test au thermomètre filmé sur une terrasse et sous une pergola Teck Aménagement"></video>
+      <figcaption id="ht-02-legende" class="ht-petit ht-02-legende">
+        <span>Filmé pendant l'été 2026, en pleine vague de chaleur, avec un thermomètre au soleil sur la terrasse et l'autre à l'ombre de notre pergola.</span>
+        <span>En moins d'un quart d'heure, l'écart passe de 0 à 10&nbsp;°C.</span>
+      </figcaption>
+    </figure>
 
-    <p class="mentions">
-        <a href="https://teckamenagement.fr/mentions-legales/">Politique de confidentialité</a>
-        <span class="separateur">·</span> © Teck Aménagement. Tous droits réservés.
-    </p>
+  </div>
+</section>
 
+<section id="ht-03-avis" class="ht-section ht-03" aria-label="Avis Google">
+  <div class="ht-conteneur">
+
+    <ul class="ht-03-rail">
+
+      <li class="ht-03-item ht-03-item--bliss"><article class="ht-avis-carte"><p class="ht-avis-etoiles" role="img" aria-label="5 étoiles sur 5"><span aria-hidden="true">★★★★★</span></p><p class="ht-avis-texte"><mark class="ht-surligne">Nous déjeunons sous la pergola sous le soleil marseillais en ayant perdu 4 à 5 degrés</mark> par rapport à la solution que nous avions avant sur la structure (scourtins).</p><div class="ht-avis-pied"><div class="ht-avis-qui"><span class="ht-avis-ava" aria-hidden="true">MB</span><span class="ht-avis-qui-texte"><span class="ht-avis-nom">M. Bliss</span><a class="ht-avis-lien" href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT214V05VWlJUUzExVTNGT09HTnJTVEZxV1daSVVrRRAB!2m1!1s0x0:0xf7b46f6331934b93!3m1!1s2@1:CAIQACodChtycF9oOmxWNUZRTS11U3FOOGNrSTFqWWZIUkE%7C%7C?hl=fr" target="_blank" rel="noopener noreferrer">Voir l’avis sur Google</a></span></div><p class="ht-avis-mention"><span aria-hidden="true">4,9<span class="ht-avis-mention-etoile">★</span>/5<span class="ht-avis-mention-nombre">147 avis</span></span><span class="ht-masque">Note de la fiche Google : 4,9 sur 5, 147 avis</span></p></div></article></li>
+
+      <li class="ht-03-item ht-03-item--didier"><article class="ht-avis-carte"><p class="ht-avis-etoiles" role="img" aria-label="5 étoiles sur 5"><span aria-hidden="true">★★★★★</span></p><p class="ht-avis-texte">Le design est magnifique et la sensation sous la pergola vraiment très agréable&nbsp;: <mark class="ht-surligne">la luminosité du soleil et la chaleur sous la pergola sont bien atténuées</mark>.</p><div class="ht-avis-pied"><div class="ht-avis-qui"><span class="ht-avis-ava" aria-hidden="true">DB</span><span class="ht-avis-qui-texte"><span class="ht-avis-nom">Didier Brother</span><a class="ht-avis-lien" href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSURKd3AyZjFnRRAB!2m1!1s0x0:0xf7b46f6331934b93!3m1!1s2@1:CIHM0ogKEICAgIDJwp2f1gE%7C%7C?hl=fr" target="_blank" rel="noopener noreferrer">Voir l’avis sur Google</a></span></div><p class="ht-avis-mention"><span aria-hidden="true">4,9<span class="ht-avis-mention-etoile">★</span>/5<span class="ht-avis-mention-nombre">147 avis</span></span><span class="ht-masque">Note de la fiche Google : 4,9 sur 5, 147 avis</span></p></div></article></li>
+
+      <li class="ht-03-item ht-03-item--valerie"><article class="ht-avis-carte"><p class="ht-avis-etoiles" role="img" aria-label="5 étoiles sur 5"><span aria-hidden="true">★★★★★</span></p><p class="ht-avis-texte">La pergola remplit parfaitement son rôle&nbsp;: elle apporte un cachet à la maison, <mark class="ht-surligne">elle nous protège très bien des rayons du soleil même en étant exposés plein sud, elle laisse circuler l'air pour améliorer le confort</mark> et elle n'assombrit pas notre salon&nbsp;!</p><div class="ht-avis-pied"><div class="ht-avis-qui"><span class="ht-avis-ava" aria-hidden="true">GV</span><span class="ht-avis-qui-texte"><span class="ht-avis-nom">Guagliardo Valerie</span><a class="ht-avis-lien" href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnTURJMUp5dHFBRRAB!2m1!1s0x0:0xf7b46f6331934b93!3m1!1s2@1:CIHM0ogKEICAgMDI1JytqAE%7C%7C?hl=fr" target="_blank" rel="noopener noreferrer">Voir l’avis sur Google</a></span></div><p class="ht-avis-mention"><span aria-hidden="true">4,9<span class="ht-avis-mention-etoile">★</span>/5<span class="ht-avis-mention-nombre">147 avis</span></span><span class="ht-masque">Note de la fiche Google : 4,9 sur 5, 147 avis</span></p></div></article></li>
+
+    </ul>
+
+    <div class="ht-03-points">
+      <button type="button" class="ht-03-point est-actif" aria-label="Avis 1 sur 3" aria-current="true"></button><button type="button" class="ht-03-point" aria-label="Avis 2 sur 3"></button><button type="button" class="ht-03-point" aria-label="Avis 3 sur 3"></button>
+    </div>
+
+  </div>
+</section>
+
+<section id="ht-04-presse" class="ht-section ht-04" aria-labelledby="ht-04-surtitre">
+
+  <p id="ht-04-surtitre" class="ht-04-surtitre">Vu dans la presse</p>
+
+  <div class="ht-04-bandeau">
+    <div class="ht-04-piste">
+
+      <ul class="ht-04-serie">
+        <li><img class="ht-04-logo ht-04-logo--artdeco" src="assets/img/art-decoration.webp" width="468" height="64" alt="Art&amp;Décoration" loading="lazy" decoding="async"></li>
+        <li><img class="ht-04-logo ht-04-logo--elle" src="assets/img/elle-decoration.webp" width="464" height="203" alt="Elle Décoration" loading="lazy" decoding="async"></li>
+        <li><img class="ht-04-logo ht-04-logo--cotesud" src="assets/img/cote-sud.webp" width="500" height="200" alt="Maisons Côté Sud" loading="lazy" decoding="async"></li>
+        <li><img class="ht-04-logo ht-04-logo--ideat" src="assets/img/ideat.webp" width="345" height="185" alt="IDEAT" loading="lazy" decoding="async"></li>
+        <li><img class="ht-04-logo ht-04-logo--cotemag" src="assets/img/cote-magazine.webp" width="717" height="291" alt="Côté Magazine" loading="lazy" decoding="async"></li>
+        <li><img class="ht-04-logo ht-04-logo--ab" src="assets/img/architecture-bois.webp" width="179" height="128" alt="Architecture Bois" loading="lazy" decoding="async"></li>
+        <li><img class="ht-04-logo ht-04-logo--anous" src="assets/img/anous.webp" width="786" height="180" alt="ANous Aix Marseille" loading="lazy" decoding="async"></li>
+        <li><span class="ht-04-logotexte">Décoration</span></li>
+      </ul>
+
+      <ul class="ht-04-serie" aria-hidden="true">
+        <li><img class="ht-04-logo ht-04-logo--artdeco" src="assets/img/art-decoration.webp" width="468" height="64" alt="" loading="lazy" decoding="async"></li>
+        <li><img class="ht-04-logo ht-04-logo--elle" src="assets/img/elle-decoration.webp" width="464" height="203" alt="" loading="lazy" decoding="async"></li>
+        <li><img class="ht-04-logo ht-04-logo--cotesud" src="assets/img/cote-sud.webp" width="500" height="200" alt="" loading="lazy" decoding="async"></li>
+        <li><img class="ht-04-logo ht-04-logo--ideat" src="assets/img/ideat.webp" width="345" height="185" alt="" loading="lazy" decoding="async"></li>
+        <li><img class="ht-04-logo ht-04-logo--cotemag" src="assets/img/cote-magazine.webp" width="717" height="291" alt="" loading="lazy" decoding="async"></li>
+        <li><img class="ht-04-logo ht-04-logo--ab" src="assets/img/architecture-bois.webp" width="179" height="128" alt="" loading="lazy" decoding="async"></li>
+        <li><img class="ht-04-logo ht-04-logo--anous" src="assets/img/anous.webp" width="786" height="180" alt="" loading="lazy" decoding="async"></li>
+        <li><span class="ht-04-logotexte">Décoration</span></li>
+      </ul>
+
+    </div>
+  </div>
+
+</section>
 </main>
 
+<p class="tf-mentions"><a href="https://teckamenagement.fr/mentions-legales/">Politique de confidentialité</a> · © Teck Aménagement. Tous droits réservés.</p>
+
+</div>
+<script src="assets/js/02-thermometres.js"></script>
+<script src="assets/js/03-avis.js"></script>
+<script src="assets/js/04-presse.js"></script>
 </body>
 </html>

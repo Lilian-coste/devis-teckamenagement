@@ -13,6 +13,7 @@ push, comme le reste du sous-domaine.
 | --- | --- |
 | `generer-bandeaux.py` | `bandeau-a-entete.png`, le bloc TECK AMÉNAGEMENT avec le séparateur dessiné entre les villes |
 | `generer-signature.py` | le logo recadré et `nom-franck-noir.png` |
+| `~/os-marketing/QG/1-projets/teck-amenagement/production/scripts/generer-carte-avis-mail.py` | les cartes d'avis des mails (`mail/avis/avis-pietri-*.png`), même carte que le site, sans lien cliquable |
 
 ⚠️ Pourquoi des images et pas du texte : Helvetica Neue Light est la police de
 la DA, aucun client mail ne charge de police web, et plusieurs ignorent le

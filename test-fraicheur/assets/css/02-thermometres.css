@@ -1,0 +1,45 @@
+/* Section 02 : la vidéo des thermomètres. Téléphone d'abord (390 px), l'ordinateur s'en déduit.
+   Valeurs de la vidéo reprises de la preuve filmée du quiz (app-quiz/components/cover/cover.css, .proof-section) :
+   280 px de large au téléphone, coin de 18 px, ombre « étalement négatif plus grand que la moitié du flou ». 320 px
+   sur ordinateur : la valeur de la page miroir (devis/pergola/page-accueil/index.html, .proof-section video). */
+
+/* La section : le bas est resserré, parce que les 3 avis de la section 03 viennent appuyer la vidéo juste dessous. */
+.home-teck .ht-02{padding-bottom:48px;text-align:center}
+
+/* Le titre : .ht-titre de base.css (Montserrat Light, capitales, .045em), centré au-dessus de la vidéo */
+.home-teck .ht-02-titre{max-width:24ch;margin-inline:auto;
+  letter-spacing:.03em} /* resserré de .045em (base.css) à .03em, à la demande de Lilian le 10/11 : « un petit peu plus proche […] pas trop » */
+
+/* La vidéo et sa légende */
+.home-teck .ht-02-figure{margin:28px auto 0;display:flex;flex-direction:column;align-items:center}
+.home-teck .ht-02-video{width:100%;max-width:280px;height:auto;aspect-ratio:9/16;object-fit:cover;background:#E8E8EA;
+  border-radius:18px;box-shadow:0 12px 28px -18px rgba(0,0,0,.34)}
+.home-teck .ht-02-legende{margin-top:18px;max-width:34em;text-wrap:pretty}
+.home-teck .ht-02-legende span{display:block;text-wrap:balance}
+
+/* Le jour où la version 16:9 existe (voir le commentaire du HTML) */
+.home-teck .ht-02-figure--paysage .ht-02-video{max-width:100%}
+
+@media (min-width:768px){
+  .home-teck .ht-02{padding-bottom:64px}
+  .home-teck .ht-02-titre{max-width:30ch}
+  .home-teck .ht-02-figure{margin-top:40px}
+  .home-teck .ht-02-video{max-width:320px}
+  .home-teck .ht-02-legende{margin-top:20px}
+}
+
+/* Ordinateur : le titre tient sur UNE ligne (Lilian, 20/10, 15h47 : « et non deux comme actuellement »).
+   Mesuré dans Chrome le 09/11, en Montserrat Light capitales à .045em : le titre fait 33,5 fois la taille de sa police
+   (1 542 px à 46 px, la taille des autres H2 ; 1 140 px à 34 px). Il suit donc la largeur du contenu
+   (1/34,5 de la largeur utile, d'où quelques pixels d'air) et plafonne à 34 px :
+   27 px à 1 024 px d'écran, 31 px à 1 200 px, 34 px dès 1 290 px (1 140 px de titre pour 1 180 de contenu). */
+@media (min-width:1024px){
+  .home-teck .ht-02-titre{max-width:none;white-space:nowrap;font-size:min(34px, calc((100vw - 2 * var(--ht-marge)) / 34.5))}
+  /* La légende tient alors en deux lignes, une par phrase, comme dans le Doc */
+  .home-teck .ht-02-legende{max-width:none}
+  .home-teck .ht-02-figure--paysage .ht-02-video{max-width:960px;aspect-ratio:16/9}
+}
+@media (min-width:1200px){
+  .home-teck .ht-02{padding-bottom:72px}
+  .home-teck .ht-02-figure{margin-top:48px}
+}
