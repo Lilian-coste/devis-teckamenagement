@@ -3,6 +3,36 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/resultat-budget-valide/reserver",
+      "destination": "/resultat-budget-valide/",
+      "permanent": false
+    },
+    {
+      "source": "/resultat-budget-valide/reserver/",
+      "destination": "/resultat-budget-valide/",
+      "permanent": false
+    },
+    {
+      "source": "/rdv-mail",
+      "destination": "/resultat-budget-valide/",
+      "permanent": false
+    },
+    {
+      "source": "/rdv-mail/",
+      "destination": "/resultat-budget-valide/",
+      "permanent": false
+    },
+    {
+      "source": "/561d79a-47b15060-85cc2f7b",
+      "destination": "/resultat-budget-valide/",
+      "permanent": false
+    },
+    {
+      "source": "/561d79a-47b15060-85cc2f7b/",
+      "destination": "/resultat-budget-valide/",
+      "permanent": false
+    },
+    {
       "source": "/",
       "destination": "https://teckamenagement.fr",
       "permanent": false

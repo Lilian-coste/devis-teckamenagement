@@ -342,7 +342,12 @@
         @keyframes float3 { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,-16px); } }
 
         /* CTA + mention d'avis sous les 3 cartes */
-        .adv-cta { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 40px; }
+        .carte-filet-grille { grid-template-columns: 1fr !important; }
+.note-indispo { margin: 0 auto; padding: 0; text-align: center; color: #D0021B; font-size: 15px; font-weight: 500; line-height: 1.5; }
+.note-indispo p { margin: 0; }
+.note-indispo p + p { margin-top: 6px; }
+@media (min-width: 640px) { .note-indispo p { white-space: nowrap; } }
+.adv-cta { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 40px; }
         /* Sur desktop les bulles sont en absolu : la b3 déborde de ~45px sous .bubbles
            (min-height 360px), il faut donc dégager le CTA pour éviter le chevauchement. */
         @media (min-width: 768px) { .adv-cta { margin-top: 100px; } }
@@ -1104,13 +1109,8 @@
                      manque, le script pose à la place un cadre gris à la bonne taille. -->
                 <video class="hero-video" id="hero-video" controls playsinline preload="metadata" src="video/vsl-provisoire.mp4"></video>
                 <div class="suite-cta" style="margin-top:0">
-                    <a href="reserver/" class="btn-black btn-appel js-reserver">
-                        <span class="btn-ligne"><span class="btn-libelle"><span class="btn-court">J'échange avec Franck</span><span class="btn-long">J'échange avec Franck sur mon projet</span></span>
-                            <span class="btn-fleche">➱</span>
-                        </span>
-                        <span class="btn-gratuit">100% gratuit · sans engagement</span>
-                    </a>
-                    <div class="rating"><b>4,9</b><span class="ystar">★</span><span class="muted">/5 · +140 avis</span></div>
+                    <!-- INDISPONIBILITÉ DE FRANCK (Lilian, 07/12/2026) : le bouton vers reserver/ est remplacé par ce message. Pour rétablir : recopier le bouton depuis git (commit précédent). -->
+<div class="note-indispo"><p>Je suis indisponible toute cette semaine, vous n'avez donc pas à réserver d'appel avec moi.</p><p>Je vous rappellerai personnellement durant la semaine du 14 décembre.</p></div>
                 </div>
             </div>
 
@@ -1211,42 +1211,7 @@
                  ⚠️ Le filet bleu qui fait le tour au survol EST CONSERVÉ : c'est un effet
                     validé, il ne se voit qu'au survol et ne pose donc aucune bordure au
                     repos. C'est toujours le seul bloc actionnable de la page. -->
-            <div class="carte-filet">
-                <div class="carte-filet-fond">
-                    <div class="carte-filet-grille">
-                        <div class="carte-filet-texte">
-                            <p>
-                                Nous vous demandons de choisir un créneau pour une raison simple :
-                                vous savez mieux que nous à quel moment vous serez vraiment
-                                disponible pour en parler.
-                            </p>
-                            <p>
-                                Franck vous appelle dans tous les cas, soit au créneau que vous
-                                réservez ici, soit à un moment que vous convenez ensemble.
-                            </p>
-                        </div>
-                        <!-- LE BOUTON.
-                             ⚠️ C'est le PREMIER `.btn-fleche` du document quand la variante
-                             vidéo est éteinte, et c'est le seul que le script de centrage de
-                             la flèche mesure (il travaille en querySelector). Les autres
-                             boutons héritent de sa valeur. Le déplacer plus bas dans le
-                             document changerait donc le calage de TOUS les boutons.
-                             ⚠️ LA MENTION 4,9★ REVIENT SOUS LES BOUTONS (Lilian, 27/08/2026).
-                             Elle avait été RETIRÉE des boutons le 06/08/2026 pour ne vivre que
-                             sur les cartes d'avis : cette règle est PÉRIMÉE, ne pas la
-                             réappliquer. « +140 avis » est sourcé, ne jamais l'arrondir. -->
-                        <div class="suite-cta">
-                            <a href="reserver/" class="btn-black btn-appel js-reserver">
-                                <span class="btn-ligne"><span class="btn-libelle"><span class="btn-court">J'échange avec Franck</span><span class="btn-long">J'échange avec Franck sur mon projet</span></span>
-                                    <span class="btn-fleche">➱</span>
-                                </span>
-                                <span class="btn-gratuit">100% gratuit · sans engagement</span>
-                            </a>
-                            <div class="rating"><b>4,9</b><span class="ystar">★</span><span class="muted">/5 · +140 avis</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="suite-cta" style="margin-top:32px"><div class="note-indispo"><p>Je suis indisponible toute cette semaine, vous n'avez donc pas à réserver d'appel avec moi.</p><p>Je vous rappellerai personnellement durant la semaine du 14 décembre.</p></div></div>
         </div>
     </section>
 
@@ -1393,10 +1358,8 @@
                  dans « Pourquoi choisir », il remonte au Calendly. La mention d'avis le
                  suit, comme sur la page d'accueil pergola. -->
             <div class="adv-cta" style="margin-top:56px;">
-                <a href="reserver/" class="btn-black btn-appel js-reserver"><span class="btn-ligne"><span class="btn-libelle"><span class="btn-court">J'échange avec Franck</span><span class="btn-long">J'échange avec Franck sur mon projet</span></span>
-                    <span class="btn-fleche">➱</span>
-                </span><span class="btn-gratuit">100% gratuit · sans engagement</span></a>
-                <div class="rating"><b>4,9</b><span class="ystar">★</span><span class="muted">/5 · +140 avis</span></div>
+                <!-- INDISPONIBILITÉ DE FRANCK (Lilian, 07/12/2026) : le bouton vers reserver/ est remplacé par ce message. Pour rétablir : recopier le bouton depuis git (commit précédent). -->
+<div class="note-indispo"><p>Je suis indisponible toute cette semaine, vous n'avez donc pas à réserver d'appel avec moi.</p><p>Je vous rappellerai personnellement durant la semaine du 14 décembre.</p></div>
             </div>
         </div>
     </div>
@@ -1513,10 +1476,8 @@
             <!-- Deuxième CTA : même bouton noir, sous la seconde série d'avis
                  (demande Lilian, enregistrement du 15/08/2026 14h02). -->
             <div class="adv-cta" style="margin-top:40px;">
-                <a href="reserver/" class="btn-black btn-appel js-reserver"><span class="btn-ligne"><span class="btn-libelle"><span class="btn-court">J'échange avec Franck</span><span class="btn-long">J'échange avec Franck sur mon projet</span></span>
-                    <span class="btn-fleche">➱</span>
-                </span><span class="btn-gratuit">100% gratuit · sans engagement</span></a>
-                <div class="rating"><b>4,9</b><span class="ystar">★</span><span class="muted">/5 · +140 avis</span></div>
+                <!-- INDISPONIBILITÉ DE FRANCK (Lilian, 07/12/2026) : le bouton vers reserver/ est remplacé par ce message. Pour rétablir : recopier le bouton depuis git (commit précédent). -->
+<div class="note-indispo"><p>Je suis indisponible toute cette semaine, vous n'avez donc pas à réserver d'appel avec moi.</p><p>Je vous rappellerai personnellement durant la semaine du 14 décembre.</p></div>
             </div>
         </div>
     </div>
@@ -1605,10 +1566,8 @@
             <!-- Le bouton NOIR de la page d'accueil pergola (.btn-black), pas le chevron
                  blanc de l'ancien bloc parallax : demande de Lilian du 08/08/2026. Il
                  remonte au Calendly au lieu d'ouvrir le quiz. -->
-            <a href="reserver/" class="btn-black btn-appel js-reserver"><span class="btn-ligne"><span class="btn-libelle"><span class="btn-court">J'échange avec Franck</span><span class="btn-long">J'échange avec Franck sur mon projet</span></span>
-                <span class="btn-fleche">➱</span>
-            </span><span class="btn-gratuit">100% gratuit · sans engagement</span></a>
-            <div class="rating"><b>4,9</b><span class="ystar">★</span><span class="muted">/5 · +140 avis</span></div>
+            <!-- INDISPONIBILITÉ DE FRANCK (Lilian, 07/12/2026) : le bouton vers reserver/ est remplacé par ce message. Pour rétablir : recopier le bouton depuis git (commit précédent). -->
+<div class="note-indispo"><p>Je suis indisponible toute cette semaine, vous n'avez donc pas à réserver d'appel avec moi.</p><p>Je vous rappellerai personnellement durant la semaine du 14 décembre.</p></div>
         </div>
     </section>
 
